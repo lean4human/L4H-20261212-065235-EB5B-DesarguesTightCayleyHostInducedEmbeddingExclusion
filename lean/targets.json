@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-065235-EB5B-DesarguesTightCayleyHostInducedEmbeddingExclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a structural argument excluding an induced embedding of $D$ into $X$. Such an embedding would be an injection $f\\colon V(D)\\to\\Gamma$ satisfying\n\n$$u\\sim_D v\\quad\\Longleftrightarrow\\quad f(u)-f(v)\\in S$$\n\nfor every pair of distinct vertices $u,v$ of $D$. The parameters are tight since $(30-20)\\cdot6=20(6-3)$. Problem 2 asks whether Lemma 6.1, possibly combined with interlacing, can exclude this candidate. The Lean proposition asserts the exclusion for every such $\\Gamma$ and $S$. Theorem 5.1 establishes the exclusion through checked SAT certificates.",
+          "title": "The tight thirty-vertex six-regular abelian Cayley candidate for the Desargues graph",
+          "value": "The structural exclusion explains the tight case at order thirty left by the spectral lower bound."
+        },
+        "zh": {
+          "statement": "给出结构性论证，排除 $D$ 到 $X$ 的诱导嵌入。这样的嵌入是一个单射 $f\\colon V(D)\\to\\Gamma$，使任意两个不同的顶点 $u,v$ 满足\n\n$$u\\sim_D v\\quad\\Longleftrightarrow\\quad f(u)-f(v)\\in S$$\n\n这里的参数满足紧性等式 $(30-20)\\cdot6=20(6-3)$。第二题问能否用引理 6.1，或将它与谱交错结合，排除这个候选。Lean 命题断言对每个上述 $\\Gamma$ 与 $S$ 均可排除诱导嵌入。定理 5.1 已通过经核验的 SAT 证书确立这一排除结论。",
+          "title": "排除德萨格图的三十阶六正则阿贝尔凯莱紧候选",
+          "value": "这一结构性排除解释了谱下界留下的三十阶紧候选。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem Two, first question in the final sentence, on excluding the tight Desargues candidate of order thirty and degree six.",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka give the equitable complement in Lemma Six dot One and establish the minimum host order by checked SAT exclusions in Theorem Five dot One. The fixed Trureturing proof uses finite-field Fourier separation and Petersen adjacency to answer the structural question for the tight candidate.",
+        "revision": "0fce8bc73e92ebf4c167b20ab42aacd7d438ef94",
+        "sha256": "de18f354d54af8013428389d699608ac10b746a3eb6fbb13d1b5c372db05e50b"
+      },
+      "state": "preparing",
+      "target_digest": "8c80faf429e1e6ebd172a94aa618b044fdf269431e616a3f915cd949f1763b6f"
+    }
+  }
 }
