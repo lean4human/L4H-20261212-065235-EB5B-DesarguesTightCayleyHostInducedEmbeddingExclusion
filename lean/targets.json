@@ -24,6 +24,30 @@
           "value": "这一结构性排除解释了谱下界留下的三十阶紧候选。"
         }
       },
+      "review": {
+        "boundary_cases": "三十计入不连通宿主的全部顶点。D 连通，任何真宿主分量至多十五个顶点。相同顶点的源图邻接及零差宿主邻接同为假。三十阶五正则属于另一分问。",
+        "correspondence": {
+          "conclusion": "不存在保留并反映邻接的单射 D ↪g Cay(Γ,S)，由整个嵌入类型的 IsEmpty 表达。",
+          "correspondence": "冻结 README 原字节与登记的英文题名、正文、出处和假设一致。登记的中文表达给出相同图、宿主参数、量词及排除方向。引理 6.1 中的紧性计数由已固定的参数等式给出。",
+          "definitions": "第 3 页 Definition 2.1 定义诱导嵌入及宿主阶和度。命题 4.11 将 D 识别为立方体二元层和三元层的包含图，取三元标签的补集即得以二元子集不交为跨份邻接的 Petersen 二分双覆盖。",
+          "hypotheses": "任意三十阶有限阿贝尔群及其不含零元、对取负封闭、恰有六元的连接集。两种语言中的假设都由 Target 的 A、hA、S、hzero、hneg 和 hS 给出。",
+          "reviewer": "site-review-8CX7bqiasN9I0aBIwGQkms9PJNKBOIku1-Ff0BnXGcQ",
+          "scope": "题仓选取原文已经点名的 (30,6) 分问。谱交错是原文提出的一种证明工具，冻结 Prop 表达所求结论。定理 5.1 给出覆盖这一分问的计算结论，Trureturing 给出这一分问的结构性解答。原题同句还问非紧的 (30,5)，整题还问如何结构性地证明最小宿主阶数。此题仓的形式化范围恰为第一个分问。",
+          "source_statement": "arXiv:2611.38617v1 第 21 页第 8 节 Problem 2 末句第一分问，问引理 6.1 能否用于排除 D 的紧候选 (30,6)，并提出可结合谱交错。"
+        },
+        "dependencies": "冻结 Target 只导入 Mathlib，依赖 Finset、Nat.card、SimpleGraph.bipartiteDoubleCover、SimpleGraph.addCayley 和 ↪g。论文的定义与紧性结论以及固定 Trureturing 证明用于来源核对。",
+        "domains": "D 的顶点为两份十个二元子集。宿主的顶点为 A 的全部元素。S 是 A 的 Finset，转为集合后用于 addCayley。连接集的量词位于 A 的全称量词内。",
+        "evidence": {
+          "audit_sha256": "cd36878a0350d6b48a0b9f284a0925b2a363c154ec601d1a28f152bd121c9788",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf06238ac8ba18b1df54111dda52ccf5908dd8bb7f66066991f06f3475c80288"
+        },
+        "nonvacuity": "例如 Z/30Z 与 {±1, ±2, ±3} 满足宿主全部假设，且 20 ≤ 30，因而存在底层集合单射。诱导条件才是排除的内容。",
+        "preparer": "site-publication-0fce8bc73e92ebf4c167b20ab42aacd7d438ef94",
+        "reviewer": "site-review-8CX7bqiasN9I0aBIwGQkms9PJNKBOIku1-Ff0BnXGcQ",
+        "source_sha256": "de18f354d54af8013428389d699608ac10b746a3eb6fbb13d1b5c372db05e50b",
+        "target_digest": "8c80faf429e1e6ebd172a94aa618b044fdf269431e616a3f915cd949f1763b6f"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "0fce8bc73e92ebf4c167b20ab42aacd7d438ef94",
         "sha256": "de18f354d54af8013428389d699608ac10b746a3eb6fbb13d1b5c372db05e50b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c80faf429e1e6ebd172a94aa618b044fdf269431e616a3f915cd949f1763b6f"
     }
   }
