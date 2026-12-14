@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "同副本之间没有边。跨副本的相同标签也没有边，因为二元标签非空。",
+      "clause": "desargues",
+      "conclusion": "立方体的二元层与三元层之间，二元集包含于三元集当且仅当它与三元集的补集不交，因此两种 D 的描述同构。",
+      "definitions": "Fin 5 与原稿的五元基集双射。Pair 用 p.card = 2 选出二元子集，Disjoint 定义 Petersen 邻接。结论中的 petersen.bipartiteDoubleCover 在两份副本间使用该邻接。",
+      "dependencies": "冻结 Target 直接构造 Pair 和 Petersen 图，使用 Mathlib 的 bipartiteDoubleCover。固定后解用 Kneser.Vertex 5 2 与不交邻接定义同一图。",
+      "hypotheses": "顶点标签恰有两个元素。冻结构造以不交的对称性和每个二元子集非空证明 Petersen 图为简单图。",
+      "nonvacuity": "每份副本有十个标签，总计二十个顶点。每个二元标签与其补集内的三个二元标签相邻，因此 D 为三正则。",
+      "quantifiers": "两份副本各遍历全部五元集合的二元子集，邻接条件适用于任意一对顶点。",
+      "scope_and_credit": "论文命题 4.11 及其证明提供 D 的识别，并构造三十二阶五正则宿主。该引文提供定义和上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阶数依照整个群计算，允许不连通的宿主。D 连通，真连通分量对应真子群的陪集，其阶至多十五。",
+      "clause": "host_order",
+      "conclusion": "所有符合该阶数与群结构的宿主类型经过同一量化。",
+      "definitions": "AddCommGroup 对应阿贝尔群的加法写法，Finite 保证有限，Nat.card A 给出宿主全体顶点的个数。",
+      "dependencies": "冻结 Target 依赖 Mathlib 的有限类型基数。固定证明用 2、3、5 阶元素构造 30 阶元素，将任意 A 加法同构于 ZMod 30。",
+      "hypotheses": "hA 要求阶恰为三十。群结构给出单位元、取负和差，并保证运算交换。",
+      "nonvacuity": "ZMod 30 是该宿主域中的一个实例。",
+      "quantifiers": "全称量化任意有限加法阿贝尔群 A，连同阶恰为三十的证明。",
+      "scope_and_credit": "第 8 节 Problem 2 已指定三十阶阿贝尔宿主。后解的循环群归约覆盖该全域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量词允许任意满足条件的 S。在三十阶循环群中，唯一非零自反元素 15 若入集则其余元素按反向配对，故有偶数个元素的 S 必为三个反向对。",
+      "clause": "connection_set",
+      "conclusion": "三项条件共同实现论文所述的无自环、无向、六正则 Cayley 宿主。",
+      "definitions": "Finset A 在底层群中表示无重复的有限子集。有限群的任一连接集都可这样表示。取负为对合，逐元取负封闭等价于 S = −S。",
+      "dependencies": "依赖 Finset 的成员资格和基数以及群的取负运算。后解的 inverse_pairs 从冻结命题的三个集合条件推出配对。",
+      "hypotheses": "hzero 排除零元，hneg 保证对称，hS 要求六个元素。每个顶点的六个平移邻点各不相同。",
+      "nonvacuity": "在 Z/30Z 中，S = {±1, ±2, ±3} 满足所有条件。",
+      "quantifiers": "对每个 A 量化任意有限连接集 S，并量化其满足三个条件的证明。hneg 逐一约束 S 中的每个元素。",
+      "scope_and_credit": "(30,6) 是备注 6.7 给出的紧候选。此处固定六正则，(30,5) 属于同一末句的另一个子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同顶点的差为零，因而不邻接。不生成 A 的 S 给出按其所生成子群的陪集划分的分量。",
+      "clause": "cayley_adjacency",
+      "conclusion": "该构造给出冻结稿中的 Cay(Γ,S)，含构造涉及的全体顶点。",
+      "definitions": "SimpleGraph.addCayley 使用从 Finset 强制转换得到的 Set A。就冻结的无零、取负封闭条件，邻接等价于差属于 S，差的两个方向等价。",
+      "dependencies": "冻结 Target 使用 Mathlib 的 addCayley。固定后解多次用 CayleySquare.cayley_adj_iff 在 hzero 与 hneg 下展开同一邻接，包括末尾的同构迁移。",
+      "hypotheses": "hzero 对应无自环，hneg 对应无向邻接。生成性在宿主量词中是自由的。",
+      "nonvacuity": "S = {±1, ±2, ±3} 给出连通六正则宿主，S = {±2, ±4, ±6} 给出不连通六正则宿主。",
+      "quantifiers": "宿主的两个顶点都从整个 A 取值，邻接由同一个 S 决定。",
+      "scope_and_credit": "与论文第 2 节连接集和 Cayley 邻接的约定相符。后解在证明中从假想嵌入推出所需的生成性条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "冻结稿写不同顶点。对相同顶点，两图均无自环，故 Lean 图嵌入的双向条件自然成立。",
+      "clause": "induced_embedding",
+      "conclusion": "Lean 的 ∀ 顶点对邻接等价同时表达保边和保非边，正好实现论文对诱导嵌入的要求。",
+      "definitions": "↪g 是简单图嵌入。它带有底层单射，并保留且反映邻接，对应原文 Definition 2.1。",
+      "dependencies": "Mathlib 的图嵌入提供 toEmbedding 和 map_adj_iff。固定后解使用两者传递单射并反映邻接。",
+      "hypotheses": "定义域图为 petersen.bipartiteDoubleCover，值域图为所选连接集的 addCayley。",
+      "nonvacuity": "二十个顶点可以单射进三十个顶点。排除来自邻接与非邻接的联合约束。",
+      "quantifiers": "每个候选映射的定义域是全部二十个 D 顶点，邻接等价量化任意一对顶点。",
+      "scope_and_credit": "论文 Definition 2.1 规定该概念，命题 4.11 识别定义域，固定证明的 result 使用同种图嵌入类型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "(30,5) 和 (31,6) 由定理 5.1 的更广计算结论覆盖。固定 Trureturing 定理的参数为 (30,6)。",
+      "clause": "universal_exclusion",
+      "conclusion": "结论恰为 Problem 2 末句第一分问所求的 (30,6) 排除。冻结 Prop 断言其数学结论，结构性论证的出处记于署名。",
+      "definitions": "IsEmpty 表示每个假定的图嵌入都导出 False。",
+      "dependencies": "冻结命题只导入 Mathlib。后解在其自己的依赖下复现引理 6.1 的计数，使用特征 211 的 Fourier 分离和 Petersen 邻接导出矛盾。",
+      "hypotheses": "群阶固定为三十且 S 的基数为六。D 的二十个顶点与三正则度数给出 (30−20)·6 = 20·(6−3) = 60，紧性由这些已固定参数推出。",
+      "nonvacuity": "宿主条件有具体实例，且二十小于三十。命题排除的是在这些真实宿主中存在诱导副本。",
+      "quantifiers": "对每个符合条件的 A 和 S，命题断言对应的整个图嵌入类型为空。",
+      "scope_and_credit": "Fokam Souop 与 Bitjoka 给出原分问、紧性条件及计算排除。固定 Trureturing 原件给出这一分问的完整结构性证明，含有限余数表的判定。题仓选取论文原有分问并表述为全称 Prop，数学范围与原分问一致。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf06238ac8ba18b1df54111dda52ccf5908dd8bb7f66066991f06f3475c80288",
+  "repository": "lean4human/L4H-20261212-065235-EB5B-DesarguesTightCayleyHostInducedEmbeddingExclusion",
+  "reviewer_operation": "site-review-8CX7bqiasN9I0aBIwGQkms9PJNKBOIku1-Ff0BnXGcQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "题号 L4H-20261212-065235-EB5B-DesarguesTightCayleyHostInducedEmbeddingExclusion。以离线 PDF 原件、固定双语登记、冻结 README 与 Target 及固定 Trureturing 原件交叉核对。PDF SHA-256 为 26a0f6d10a66507c814ec2e690378084e22de82b8311375e6146981bd0debbea，从 PDF 重新提取的文本与索引转录逐字节一致。Target 原字节与登记的 leanStatement 完全相同，其 SHA-256 与 targetDigest 一致。审计中逐条节录均从冻结 README 与 Target 原字节核对。\n\n登记引文 0（open-as-of）定位 Rigobert Fokam Souop 与 Laurent Bitjoka 的 arXiv:2611.38617v1（2026-11-28），第 21 页 Problem 2 末句第一分问。原文已直接给出 D 和 (30,6)，询问结构性论证。题仓选取该分问并冻结排除命题，数学范围与原分问一致。论文的计算结果和发表时的结构性问题同时成立。\n\n引文 1 的引理 6.1（第 18 页）在紧性下给出独立的补集、均衡划分和特征标支持条件。引文 2 的备注 6.7（第 20 页）据此得到 (30,6) 需要某个非平凡特征标满足 χ(S) = −3。该页的定理 6.6 给出 η(D) ≥ 30。这里的论文结果提供紧性机制、必要条件及下界。引文 3 的命题 4.11（第 10–11 页）识别 D 为二分 Kneser 图 H(5,2)，并给出三十二阶五正则宿主，提供定义及上界。\n\n引文 4（written-proof）的定理 5.1 与表 2（第 14–16 页）给出 η(D) = 32，并报告对 28–31 阶的五个阿贝尔群穷尽排除。第 5.1 节的连接集变量遍历非零反向类，适用于任意宿主度数，故三十阶六正则的整个分问以及三十阶五正则的相邻分问都已计算解决。证书及其复核以论文第 5.2 节的报告为依据。\n\n引文 5（prior-solution）的固定 URL 与补充索引及前次 comment 所指同一。提交为 79862bf46c550deb12b0e2558342eb02c1d3c0b3，全文件 SHA-256 为 af574a075ed179707e148f0aa4c00cf27305c37f56b8a1470b706e5fe3ba3769。第 685–704 行的 result 量化任意有限加法阿贝尔群及同样的阶、连接集与对称性条件，运输至 ZMod 30 后调用同文件的 cyclic_exclusion。第 256–273 行的 Kneser 二分双覆盖与冻结图相同。该定理和其前置证明覆盖 (30,6) 的整个分问。\n\n该结构性证明在第 347–411 行重证引理 6.1 的紧性计数特例，得到补集 W 的逐点关系 ∑ₛ 1_W(x+s) + 3·1_W(x) = 3。第 37–253 行在 ZMod 211 取 Fourier 变换，使用余数判定和中国剩余分解处理支持。第 531–549 行由周期性及 |W| = 10 得 W 是一个模三陪集。第 554–663 行从其余陪集中的共同邻点关系恢复 Petersen 邻接，平移不变性迫使两个不同顶点拥有两个共同邻点，矛盾。证明正文包含有限核判定。此处依据固定源码做静态审阅，并独立核对余数表与共同邻点关系。署名采用登记的 Trureturing。前次欠缺的证明范围、方法、与 Lemma 6.1 的关系及登记署名都有了可核的固定原件。\n\n上述登记引文分别支撑原分问、论文中的结构侧面、完整的计算排除及完整的后续结构性排除。冻结目标的选取属于题仓编辑范围。论文的完整计算结果覆盖更广参数，固定后解的结构性论证限定于 (30,6)。",
+  "source_digest": "de18f354d54af8013428389d699608ac10b746a3eb6fbb13d1b5c372db05e50b",
+  "target_id": "proposition"
+}
